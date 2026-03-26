@@ -1,30 +1,65 @@
 
 | CS-665       | Software Design & Patterns |
 |--------------|----------------------------|
-| Name         | FIRST_NAME LAST_NAME       |
-| Date         | MM/DD/YYYY                 |
-| Course       | Fall / Spring / Summer     |
-| Assignment # |                            |
+| Name         | Issam Alaga                |
+| Date         | 03/26/2026                 |
+| Course       | Spring                     |
+| Assignment # | 3                          |
 
 # Assignment Overview
-Please add a paragraph or two overviewing the objectives of the assignment.
+# Assignment Overview
+
+This assignment implements an Email Generation Application for a company that serves
+five distinct customer types; Business, Returning, Frequent, New, and VIP. The
+objective is to automatically generate personalized emails tailored to each customer
+type while avoiding code duplication and enforcing a consistent email structure across
+all segments.
+
+The application is built using the Template Method design pattern, where an abstract
+base class 'EmailTemplate' defines the skeleton of the email generation algorithm.
+Customer-specific content such as the greeting and body are deferred to concrete
+subclasses, each representing a different customer segment. A hook operation is also
+provided, allowing subclasses to optionally override the email closing, demonstrated
+by the VIP segment which uses a more distinguished sign-off than the default.
 
 # GitHub Repository Link:
-https://github.com/{YOUR_USERNAME}/cs-665-assignment-{ASSIGNMENT_NUMBER}
+https://github.com/IssamA123/cs-665-assignment-3
 
 # Implementation Description 
 
 
 For each assignment, please answer the following:
 
-- Explain the level of flexibility in your implementation, including how new object types can
-be easily added or removed in the future.
-- Discuss the simplicity and understandability of your implementation, ensuring that it is
-easy for others to read and maintain.
-- Describe how you have avoided duplicated code and why it is important.
-- If applicable, mention any design patterns you have used and explain why they were
-chosen.
+**- Explain the level of flexibility in your implementation, including how new object types can
+be easily added or removed in the future.**
 
+Adding a new customer segment requires only creating a new class that extends 'EmailTemplate' and implementing
+'getGreeting()' and 'getBody()'. No existing classes need to be modified, keeping the design open for extension but
+closed for modification. Similarly, removing a segment is as simple as deleting its class and the rest of the system
+is unaffected. This makes the code easy to scale if the company wants to grow their email templates.
+
+**- Discuss the simplicity and understandability of your implementation, ensuring that it is
+easy for others to read and maintain.**
+
+The code is simple because each class has a single, clearly defined responsibility. 'Customer' holds data,
+'EmailTemplate' owns the algorithm, and each concrete subclass handles one customer segment. This separation makes the
+codebase straightforward to navigate and easy to maintain. Any developer familiar with the Template Method pattern can
+immediately understand the structure and locate where changes need to be made.
+
+**- Describe how you have avoided duplicated code and why it is important.**
+
+The email structure (greeting, body, and closing) is defined once in the 'generateEmail()' template method and
+shared across all customer segments. Without this, every subclass would need to replicate the same assembly logic,
+creating multiple points of possible failure if the structure is changed. By centralizing it in one place, any
+structural update to the email format only requires a single change in 'EmailTemplate'.
+
+**- If applicable, mention any design patterns you have used and explain why they were
+chosen.**
+
+The Template Method pattern was chosen because email generation shares a fixed structure across all segments while
+the content varies per type. The skeleton is defined once in 'EmailTemplate', with 'getGreeting()' and 'getBody()'
+deferred to subclasses. A hook operation provides an optional customization point for the closing, demonstrated by
+'VipEmailTemplate' overriding the default sign-off.
 
 # Maven Commands
 
